@@ -39,7 +39,7 @@ const groups = [
         title: 'Catering Revenue Predictor',
         code: 'https://github.com/CodingKao/event-revenue-predictor',
         demo: 'https://github.com/CodingKao/event-revenue-predictor/blob/main/Predicting-Catering-Revenue.ipynb',
-        summary: 'This project uses Python to build a regression model that predicts catering event revenue based on key business factors like guest count, event type, and menu tier.',
+        summary: 'This project fits an OLS regression in Python on 500 synthetic catering observations. Revenue was simulated from guest count, event type, and menu tier, with add-ons and random noise. Guest count, event type, and menu tier explain most of the variation. Season was tested and had no effect, which matches the simulation because season was never used to calculate revenue. The fit is strong on this generated data (R² about 0.83), and the coefficients describe that formula rather than live event quotes.',
         tech: 'Jupyter Notebook, Python, VS Code, Pandas, NumPy, Statsmodels, Scikit-learn, Matplotlib, and Seaborn',
       },
       {
