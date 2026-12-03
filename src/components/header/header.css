@@ -1,22 +1,31 @@
 header {
-    height: 100vh;
-    padding-top: 7rem;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding-top: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .header__container {
     text-align: center;
-    height: 100%;
     position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 
 /* ================ CTA ================ */
 .cta {
     margin-top: 2.5rem;
+    margin-bottom: 3rem;
     display: flex;
     gap: 1.2rem;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 
@@ -49,41 +58,66 @@ header {
 /* ================ ME ================ */
 .me {
     background: linear-gradient(var(--color-primary), transparent);
-    width: 22rem;
-    height: 30rem;
-    position: absolute;
-    left: calc(50% - 11rem);
-    margin-top: 4rem;
+    width: min(22rem, calc(100% - 7.5rem), 42vh);
+    aspect-ratio: 3 / 4;
+    position: relative;
+    margin-top: auto;
     border-radius: 12rem 12rem 0 0;
     overflow: hidden;
-    /* padding: 5rem 1.5rem 1.5rem 1.5rem; */
+    flex-shrink: 0;
+}
+
+.me img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
 }
 
 /* ================ SCROLL DOWN ================ */
 .scroll_down {
     position: absolute;
-    right: -2.3rem;
-    bottom: 5rem;
-    transform: rotate(90deg);
+    right: 0;
+    bottom: 3rem;
+    writing-mode: vertical-rl;
     font-weight: 300;
-    /* font-size: 0.9rem; */
+    white-space: nowrap;
 }
 
 /* ================ MEDIA QUERIES (MEDIUM DEVICES) ================ */
 @media screen and (max-width: 1024px) {
     header {
-        height: 68vh;
+        padding-top: 5rem;
     }
 }
 
 /* ================ MEDIA QUERIES (SMALL DEVICES) ================ */
 @media screen and (max-width: 600px) {
     header {
-        height: 100vh;
+        padding-top: 4rem;
     }
 
     .header__socials,
-    .scroll__down {
-        display: none;
+    .scroll_down {
+        bottom: 7rem;
+    }
+
+    .header__socials {
+        gap: 0.65rem;
+    }
+
+    .header__socials::before,
+    .header__socials::after {
+        height: 1.1rem;
+    }
+
+    .scroll_down {
+        font-size: 0.8rem;
+    }
+
+    .me {
+        width: min(14rem, calc(100% - 5.5rem), 42vh);
     }
 }
